@@ -3,9 +3,10 @@
 Descripción del **Tracer2** (AGV diferencial de SocialTech) para ROS 2 Jazzy + Gazebo Harmonic.
 
 ## Origen y licencia
-Portado de [SocialTech-Gazebo](https://github.com/SocialTech-Challenge/SocialTech-Gazebo) (paquete ROS 1 Noetic / Gazebo Classic, licencia **BSD**):
-`urdf/tracer2.xacro`, `lidar.xacro`, `imu.xacro`, `tracer2.gazebo` y las mallas `meshes/*.STL`
-(copiadas sin modificar; solo las que usa el robot).
+Portado de [SocialTech-Gazebo](https://github.com/SocialTech-Challenge/SocialTech-Gazebo) (paquete ROS 1 Noetic / Gazebo Classic, licencia **BSD**)
+a partir de sus archivos `urdf/tracer2.xacro`, `lidar.xacro`, `imu.xacro` y `tracer2.gazebo`, que no forman parte de este
+repositorio: su contenido se ha adaptado en los xacro de la tabla siguiente. Solo las mallas `meshes/*.STL` se han copiado sin
+modificar (únicamente las que usa el robot).
 
 ## Archivos
 | Archivo | Contenido |

@@ -84,11 +84,11 @@ el launch cierra el resto y `ros2 launch` termina con código 1 y el mensaje
 `el servidor de Gazebo terminó de forma inesperada con código ...`.
 
 ## Por qué el servidor renderiza por software
-En esta máquina virtual (GPU VMware SVGA3D) el sensor `gpu_lidar` de Gazebo devuelve el alcance mínimo (0.10 m) en todos
+En la máquina virtual de pruebas (VirtualBox, adaptador VMSVGA) el sensor `gpu_lidar` de Gazebo devuelve el alcance mínimo (0.10 m) en todos
 los rayos, con `ogre` y con `ogre2`, también en un mundo vacío. Con `LIBGL_ALWAYS_SOFTWARE=1` (llvmpipe) mide bien.
 Solo el **servidor** (física + sensores) va por software; la **GUI** usa la GPU y sigue fluida.
 Coste: cada lectura del LiDAR renderiza el escenario completo en CPU. Factor de tiempo real medido sin ventana:
-**~0.45 con el LiDAR a 10 Hz** con el escenario completo y bastante menos a 40 Hz. En un equipo con GPU real: `servidor_software:=false`.
+**~0.45 con el LiDAR a 10 Hz** con el escenario completo y bastante menos a 40 Hz. Con una GPU compatible, `servidor_software:=false` debería ofrecer un mejor rendimiento.
 
 ## Renderizado en máquinas virtuales (VirtualBox)
 - Comprobado en VirtualBox con Ubuntu 24.04 (adaptador VMSVGA, aceleración 3D activada): el arranque por defecto funciona
@@ -99,7 +99,7 @@ Coste: cada lectura del LiDAR renderiza el escenario completo en CPU. Factor de 
   ```bash
   LIBGL_ALWAYS_SOFTWARE=1 ros2 launch gene_haas_bringup gene_haas_tracer2.launch.py
   ```
-- **Con GPU real (sin máquina virtual)**: `servidor_software:=false` da más velocidad. Comprueba antes que `/scan` mide
+- **Con una GPU compatible (sin máquina virtual)**: `servidor_software:=false` debería ofrecer un mejor rendimiento. Comprueba antes que `/scan` mide
   distancias reales (por ejemplo con `validar_capa1.py`).
 
 ## Paquetes
