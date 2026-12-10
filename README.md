@@ -1,4 +1,4 @@
-# Simulador del taller Gene Haas de IQS para el SocialTech Challenge 2027
+# Simulador del taller Gene Haas de IQS para SocialTech Challenge 2027
 
 Simulador en Gazebo del taller Gene Haas de IQS, con el robot Tracer2 listo para usar desde ROS 2. Incluye la sala de máquinas, la sala de células y el robot con LiDAR 2D, IMU y odometría.
 
